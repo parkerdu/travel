@@ -437,6 +437,21 @@
       transition:width .2s ease;
     }
     .progress-text{font-size:13px;font-weight:700;color:var(--green-dark);white-space:nowrap}
+    .toolbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .sync-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:5px 11px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      background:var(--green2);
+      color:var(--green-dark);
+      white-space:nowrap;
+    }
+    .sync-badge.syncing{background:var(--blue2);color:#1f5878}
+    .sync-badge.error{background:var(--amber2);color:#8c430d}
     .reset-btn{
       border:1px solid var(--line);
       background:var(--surface-soft);
@@ -659,7 +674,7 @@
   <!-- 01 人员与携带分工 -->
   <section id="checklist">
     <h2 class="chapter"><span class="chapter-no">01</span><span>人员分工与携带清单</span></h2>
-    <p class="sub">按人清晰拆分，手机/电脑可直接勾选并自动保存在本机，周六上午出门前核对一圈零遗漏。</p>
+    <p class="sub">按人清晰拆分，任何人在微信/浏览器里点 ✅ 都会实时云端同步，群里所有人看到的是同一份最新进度。</p>
 
     <div class="summary-strip" aria-label="物资汇总">
       <div class="stat-box">
@@ -689,7 +704,11 @@
         <span class="progress-text" id="progressText">已备齐 0 / 0 项</span>
         <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
       </div>
-      <button type="button" class="reset-btn" id="resetChecklist">清空勾选</button>
+      <div class="toolbar-actions">
+        <span class="sync-badge syncing" id="syncStatus" aria-live="polite">🔄 连接云端同步...</span>
+        <button type="button" class="reset-btn" id="refreshChecklist">刷新同步</button>
+        <button type="button" class="reset-btn" id="resetChecklist">清空勾选</button>
+      </div>
     </div>
 
     <div id="checklistContainer">
@@ -948,25 +967,83 @@
 
 <script>
 (function(){
-  const STORAGE_KEY = 'jingshan_camping_1205_v3';
+  const SYNC_KEY = 'parkerdu_jingshan1205_camp_7f3a9c2e8b14';
+  const READ_URL = 'https://textdb.online/' + SYNC_KEY;
+  const WRITE_URL = 'https://api.textdb.online/update/';
+  const STORAGE_KEY = 'jingshan_camping_1205_cloud_v1';
+  const POLL_MS = 5000;
+
   const boxes = Array.from(document.querySelectorAll('#checklistContainer input[type="checkbox"]'));
   const fill = document.getElementById('progressFill');
   const text = document.getElementById('progressText');
+  const syncStatus = document.getElementById('syncStatus');
+  const refreshBtn = document.getElementById('refreshChecklist');
   const resetBtn = document.getElementById('resetChecklist');
 
-  function loadState(){
+  let state = normalize(loadLocal());
+  let pendingOps = Object.create(null);
+  let pendingClear = false;
+  let syncing = false;
+  let queuedFlush = false;
+
+  function normalize(raw){
+    const out = { v: 1, clearedAt: 0, items: {} };
+    if (!raw || typeof raw !== 'object') return out;
+    out.clearedAt = Number(raw.clearedAt) || 0;
+    if (raw.items && typeof raw.items === 'object') {
+      Object.keys(raw.items).forEach(k => {
+        const entry = raw.items[k];
+        if (entry && typeof entry === 'object') {
+          out.items[k] = { c: !!entry.c, t: Number(entry.t) || 0 };
+        } else if (typeof entry === 'boolean') {
+          out.items[k] = { c: entry, t: 0 };
+        }
+      });
+    }
+    return out;
+  }
+
+  function loadLocal(){
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
     catch(e){ return {}; }
   }
-  function saveState(state){
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+  function saveLocal(s){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
     catch(e){}
   }
+
+  function formatNow(){
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
+  function setStatus(kind, msg){
+    if (!syncStatus) return;
+    syncStatus.className = 'sync-badge' + (kind === 'syncing' ? ' syncing' : kind === 'error' ? ' error' : '');
+    syncStatus.textContent = msg;
+  }
+
+  function getEffectiveChecked(k){
+    if (Object.prototype.hasOwnProperty.call(pendingOps, k)) {
+      return !!pendingOps[k];
+    }
+    if (pendingClear) return false;
+    const item = state.items[k];
+    if (!item) return false;
+    if (state.clearedAt && item.t && item.t <= state.clearedAt) return false;
+    return !!item.c;
+  }
+
   function render(){
     let done = 0;
     boxes.forEach(box => {
+      const k = box.dataset.key;
+      const checked = getEffectiveChecked(k);
+      box.checked = checked;
       const label = box.closest('.check-item');
-      if (box.checked) {
+      if (checked) {
         done++;
         label && label.classList.add('done');
       } else {
@@ -979,25 +1056,149 @@
     text.textContent = `已备齐 ${done} / ${total} 项（${pct}%）`;
   }
 
-  const saved = loadState();
+  async function fetchRemote(){
+    const resp = await fetch(`${READ_URL}?_=${Date.now()}`, {
+      method: 'GET',
+      cache: 'no-store'
+    });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const txt = (await resp.text()).trim();
+    if (!txt) return normalize({});
+    return normalize(JSON.parse(txt));
+  }
+
+  async function pushRemote(nextState){
+    const body = new URLSearchParams({
+      key: SYNC_KEY,
+      value: JSON.stringify(nextState)
+    });
+    const resp = await fetch(WRITE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: body.toString()
+    });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const data = await resp.json();
+    if (!data || data.status !== 1) throw new Error('Write rejected');
+  }
+
+  async function pullOnly(silent){
+    if (syncing) return;
+    if (pendingClear || Object.keys(pendingOps).length > 0) {
+      return flushSync();
+    }
+    syncing = true;
+    if (!silent) setStatus('syncing', '🔄 正在拉取最新勾选...');
+    try {
+      const remote = await fetchRemote();
+      state = remote;
+      saveLocal(state);
+      render();
+      setStatus('ok', `☁️ 多人已同步 · ${formatNow()}`);
+    } catch (e) {
+      setStatus('error', '⚠️ 同步波动，稍后自动重试');
+    } finally {
+      syncing = false;
+      if (queuedFlush) {
+        queuedFlush = false;
+        flushSync();
+      }
+    }
+  }
+
+  async function flushSync(){
+    if (syncing) {
+      queuedFlush = true;
+      return;
+    }
+    const batchClear = pendingClear;
+    const batchOps = Object.assign(Object.create(null), pendingOps);
+    const hasOps = batchClear || Object.keys(batchOps).length > 0;
+    if (!hasOps) {
+      return pullOnly(false);
+    }
+
+    pendingClear = false;
+    pendingOps = Object.create(null);
+    syncing = true;
+    setStatus('syncing', '🔄 正在同步给大家...');
+
+    try {
+      const remote = await fetchRemote();
+      const merged = normalize(remote);
+      const now = Date.now();
+
+      if (batchClear) {
+        merged.clearedAt = Math.max(now, (merged.clearedAt || 0) + 1);
+        merged.items = {};
+      }
+      Object.keys(batchOps).forEach(k => {
+        const prevT = merged.items[k] ? (merged.items[k].t || 0) : 0;
+        const nextT = Math.max(now, prevT + 1, (merged.clearedAt || 0) + 1);
+        merged.items[k] = { c: !!batchOps[k], t: nextT };
+      });
+
+      await pushRemote(merged);
+      state = merged;
+      saveLocal(state);
+      render();
+      setStatus('ok', `☁️ 多人已同步 · ${formatNow()}`);
+    } catch (e) {
+      // Preserve failed edits so the next poll or click retries automatically
+      if (batchClear) pendingClear = true;
+      Object.keys(batchOps).forEach(k => {
+        if (!Object.prototype.hasOwnProperty.call(pendingOps, k)) {
+          pendingOps[k] = batchOps[k];
+        }
+      });
+      setStatus('error', '⚠️ 暂未同步到云端（点刷新重试）');
+    } finally {
+      syncing = false;
+      if (queuedFlush || pendingClear || Object.keys(pendingOps).length > 0) {
+        queuedFlush = false;
+        setTimeout(() => {
+          if (pendingClear || Object.keys(pendingOps).length > 0) flushSync();
+        }, 300);
+      }
+    }
+  }
+
   boxes.forEach(box => {
     const k = box.dataset.key;
-    if (k && saved[k]) box.checked = true;
     box.addEventListener('change', () => {
-      const cur = loadState();
-      cur[k] = box.checked;
-      saveState(cur);
+      if (!k) return;
+      pendingOps[k] = box.checked;
       render();
+      flushSync();
     });
   });
 
-  resetBtn.addEventListener('click', () => {
-    boxes.forEach(b => b.checked = false);
-    saveState({});
+  refreshBtn && refreshBtn.addEventListener('click', () => {
+    pullOnly(false);
+  });
+
+  resetBtn && resetBtn.addEventListener('click', () => {
+    if (!window.confirm('确定清空所有人的勾选进度吗？清空后会同步给群里所有人。')) return;
+    pendingClear = true;
+    pendingOps = Object.create(null);
     render();
+    flushSync();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') pullOnly(true);
+  });
+  window.addEventListener('focus', () => pullOnly(true));
+  window.addEventListener('online', () => {
+    if (pendingClear || Object.keys(pendingOps).length > 0) flushSync();
+    else pullOnly(true);
   });
 
   render();
+  pullOnly(false);
+  setInterval(() => {
+    if (document.visibilityState === 'visible') pullOnly(true);
+  }, POLL_MS);
 })();
 </script>
 </body>
