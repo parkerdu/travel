@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="2026年12月5日周六杭州余杭径山榉树林车边露营攻略：高德导航、天气日落、路线图、一日时间轴、可勾选装备清单与无痕露营指南。">
+  <title>1205周六 · 径山榉树林露营攻略</title>
+  <style>
+    :root{
+      --ink:#162c28;
+      --muted:#5f6f6a;
+      --paper:#f5f5f2;
+      --card:#ffffff;
+      --surface-soft:#f8faf8;
+      --line:#dfe3de;
+      --line-soft:#edf0ec;
+      --green:#17745b;
+      --green-dark:#0f5643;
+      --green2:#e2f1ea;
+      --amber:#c96a1b;
+      --amber2:#fff3e4;
+      --blue:#256a8f;
+      --blue2:#e5f2f9;
+      --purple:#6c4b8c;
+      --purple2:#f1eaf8;
+      --red:#b43a2e;
+      --red2:#fcebe9;
+      --shadow:0 8px 24px rgba(18,46,37,.06);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI","Microsoft YaHei",sans-serif;
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:var(--green);text-underline-offset:3px}
+    .wrap{max-width:1080px;margin:auto;padding:24px 18px 76px}
+
+    /* Hero */
+    .hero{
+      min-height:390px;
+      padding:36px 34px 32px;
+      border-radius:24px;
+      background:
+        linear-gradient(95deg,rgba(11,42,34,.93) 0%,rgba(14,56,45,.80) 46%,rgba(14,56,45,.26) 100%),
+        url("assets/1205-jingshan-hero.jpg") center 48%/cover no-repeat;
+      color:#fff;
+      box-shadow:0 14px 36px rgba(13,44,35,.16);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:20px;
+      position:relative;
+      overflow:hidden;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.14em;
+      color:#cbe6db;
+      text-transform:uppercase;
+    }
+    .eyebrow::before{
+      content:"";
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#6be0a8;
+      box-shadow:0 0 0 4px rgba(107,224,168,.24);
+    }
+    .hero h1{
+      font-size:clamp(28px,4.8vw,46px);
+      line-height:1.14;
+      margin:10px 0 12px;
+      letter-spacing:-.01em;
+      max-width:740px;
+    }
+    .hero .lead{
+      margin:0;
+      max-width:640px;
+      color:#e4f1ec;
+      font-size:15px;
+      line-height:1.7;
+    }
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:10px 18px;
+      border-radius:999px;
+      font-size:14px;
+      font-weight:700;
+      text-decoration:none;
+      transition:transform .15s,background .15s,border-color .15s;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{
+      background:#22a07b;
+      color:#fff;
+      box-shadow:0 6px 18px rgba(10,36,28,.28);
+    }
+    .btn-primary:hover{background:#1b8b6a}
+    .btn-ghost{
+      background:rgba(255,255,255,.14);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.32);
+      backdrop-filter:blur(6px);
+    }
+    .btn-ghost:hover{background:rgba(255,255,255,.22)}
+
+    .hero-kpis{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:10px;
+      margin-top:6px;
+    }
+    .kpi{
+      padding:12px 14px;
+      border-radius:14px;
+      background:rgba(10,33,27,.58);
+      border:1px solid rgba(255,255,255,.16);
+      backdrop-filter:blur(8px);
+    }
+    .kpi span{display:block;font-size:11px;color:#bed9ce;letter-spacing:.04em}
+    .kpi b{display:block;font-size:15px;color:#fff;margin-top:2px}
+
+    /* Sticky nav */
+    nav{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      padding:16px 0 6px;
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:linear-gradient(var(--paper) 80%,transparent);
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--ink);
+      font-size:13px;
+      font-weight:600;
+      padding:7px 14px;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:999px;
+      box-shadow:0 2px 6px rgba(0,0,0,.03);
+      transition:border-color .15s,color .15s,background .15s;
+    }
+    nav a:hover{
+      border-color:var(--green);
+      color:var(--green);
+      background:#f4fbf8;
+    }
+
+    /* Sections */
+    section{margin-top:34px;scroll-margin-top:64px}
+    .chapter{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin:0 0 10px;
+      font-size:24px;
+      line-height:1.25;
+    }
+    .chapter-no{
+      display:inline-grid;
+      place-items:center;
+      min-width:40px;
+      height:40px;
+      border-radius:10px;
+      background:var(--green);
+      color:#fff;
+      font-size:14px;
+      font-weight:800;
+      font-variant-numeric:tabular-nums;
+    }
+    .sub{margin:0 0 16px;color:var(--muted);font-size:14px}
+
+    /* Cards & Grids */
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:var(--shadow);
+    }
+    .card h3{margin:0 0 8px;font-size:17px;line-height:1.35}
+    .card p{margin:6px 0 0;color:var(--muted);font-size:14px}
+    .card ul{margin:10px 0 0;padding-left:19px;font-size:14px;color:var(--ink)}
+    .card li+li{margin-top:7px}
+
+    /* Notice */
+    .notice{
+      padding:14px 18px;
+      border-radius:14px;
+      background:var(--amber2);
+      border-left:5px solid var(--amber);
+      font-size:14px;
+      margin-top:14px;
+    }
+    .notice b{color:#8c430d}
+    .notice.green{background:var(--green2);border-left-color:var(--green)}
+    .notice.green b{color:var(--green-dark)}
+    .notice.blue{background:var(--blue2);border-left-color:var(--blue)}
+    .notice.blue b{color:#1b4f6b}
+    .notice.red{background:var(--red2);border-left-color:var(--red)}
+    .notice.red b{color:#8e2a20}
+
+    /* Tags */
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      border-radius:999px;
+      padding:3px 10px;
+      font-size:12px;
+      font-weight:700;
+      white-space:nowrap;
+    }
+    .tag-green{background:var(--green2);color:var(--green-dark)}
+    .tag-amber{background:var(--amber2);color:#91470c}
+    .tag-blue{background:var(--blue2);color:#1f5878}
+    .tag-purple{background:var(--purple2);color:#583a75}
+    .tag-red{background:var(--red2);color:#8f2b22}
+
+    /* Tables */
+    .tablewrap{
+      overflow-x:auto;
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      background:var(--card);
+      box-shadow:var(--shadow);
+    }
+    table{width:100%;border-collapse:collapse}
+    th,td{
+      padding:13px 16px;
+      text-align:left;
+      vertical-align:top;
+      border-bottom:1px solid var(--line-soft);
+      font-size:14px;
+      line-height:1.6;
+    }
+    th{
+      background:var(--surface-soft);
+      color:var(--ink);
+      font-weight:700;
+      font-size:13px;
+      white-space:nowrap;
+    }
+    tr:last-child td{border-bottom:0}
+    .money{font-weight:800;color:var(--amber)}
+
+    /* Weather banner */
+    .weather-hero{
+      display:grid;
+      grid-template-columns:1.15fr 1fr 1fr;
+      gap:14px;
+    }
+    .w-card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:18px 20px;
+      box-shadow:var(--shadow);
+    }
+    .w-main{
+      background:linear-gradient(135deg,#f1faf5 0%,#fffdf8 100%);
+      border-color:#b8dccb;
+    }
+    .w-temp{
+      font-size:34px;
+      font-weight:800;
+      line-height:1.1;
+      color:var(--green-dark);
+      margin:6px 0 4px;
+      font-variant-numeric:tabular-nums;
+    }
+    .w-meta{font-size:13px;color:var(--muted)}
+
+    /* Route Map SVG */
+    .map-wrap{
+      overflow-x:auto;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:10px;
+    }
+    .map-svg{display:block;width:100%;min-width:760px;height:auto}
+    .map-svg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif}
+
+    .route-card{
+      margin-top:14px;
+      padding:18px 20px;
+      border:1px solid #b8dccb;
+      border-radius:var(--radius);
+      background:linear-gradient(135deg,#f3fbf7 0%,#ffffff 100%);
+    }
+    .route-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .route-head h3{margin:0;font-size:17px}
+    .route-links{display:flex;gap:8px;flex-wrap:wrap}
+    .route-link{
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:6px 13px;
+      border-radius:999px;
+      background:var(--green);
+      color:#fff;
+      text-decoration:none;
+      font-size:12px;
+      font-weight:700;
+    }
+    .route-link.alt{background:#fff;color:var(--green-dark);border:1px solid #a8d2bf}
+
+    /* Timeline */
+    .day-card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+    .dayhead{
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      gap:16px;
+      align-items:center;
+      padding-bottom:16px;
+      border-bottom:1px solid var(--line-soft);
+    }
+    .date-badge{
+      min-width:74px;
+      text-align:center;
+      background:var(--green);
+      color:#fff;
+      padding:9px 12px;
+      border-radius:12px;
+    }
+    .date-badge b{display:block;font-size:24px;line-height:1}
+    .date-badge span{font-size:11px;opacity:.92}
+    .daytitle h3{margin:0;font-size:20px}
+    .daytitle p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .daystat{text-align:right;font-size:12px;color:var(--muted)}
+    .daystat b{display:block;font-size:16px;color:var(--ink)}
+
+    .timeline{
+      margin:20px 0 0 12px;
+      border-left:2px solid #d5e1db;
+      padding-left:22px;
+    }
+    .event{position:relative;padding:0 0 18px}
+    .event:last-child{padding-bottom:0}
+    .event::before{
+      content:"";
+      position:absolute;
+      left:-29px;
+      top:6px;
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      background:#fff;
+      border:3px solid var(--green);
+    }
+    .event.meal::before{border-color:var(--amber)}
+    .event.play::before{border-color:var(--blue)}
+    .event.sunset::before{border-color:var(--purple);border-radius:3px}
+    .time{
+      font-weight:800;
+      font-variant-numeric:tabular-nums;
+      color:var(--green-dark);
+      margin-right:8px;
+      font-size:14px;
+    }
+    .event p{margin:5px 0 0;color:var(--muted);font-size:14px}
+
+    /* Interactive Checklist */
+    .check-toolbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+      padding:12px 16px;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:14px;
+    }
+    .progress-wrap{display:flex;align-items:center;gap:12px;flex:1;min-width:220px}
+    .progress-bar{
+      flex:1;
+      height:9px;
+      border-radius:999px;
+      background:#e7ece9;
+      overflow:hidden;
+    }
+    .progress-fill{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,#1c8d6f,#4bc296);
+      border-radius:999px;
+      transition:width .2s ease;
+    }
+    .progress-text{font-size:13px;font-weight:700;color:var(--green-dark);white-space:nowrap}
+    .reset-btn{
+      border:1px solid var(--line);
+      background:var(--surface-soft);
+      color:var(--muted);
+      border-radius:999px;
+      padding:6px 12px;
+      font-size:12px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .reset-btn:hover{border-color:var(--green);color:var(--green-dark)}
+
+    .check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .check-card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+    }
+    .check-card h3{
+      margin:0 0 12px;
+      font-size:16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .check-list{display:grid;gap:8px}
+    .check-item{
+      display:flex;
+      align-items:flex-start;
+      gap:9px;
+      font-size:14px;
+      padding:7px 9px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:background .12s;
+    }
+    .check-item:hover{background:var(--surface-soft)}
+    .check-item input{
+      margin-top:3px;
+      width:16px;
+      height:16px;
+      accent-color:var(--green);
+      flex-shrink:0;
+      cursor:pointer;
+    }
+    .check-item.done span{
+      text-decoration:line-through;
+      color:#93a09b;
+    }
+
+    /* Footer & Print */
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      margin-top:36px;
+      padding-top:18px;
+      border-top:1px solid var(--line);
+    }
+    .printbtn{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      border:0;
+      border-radius:999px;
+      background:var(--ink);
+      color:#fff;
+      padding:11px 16px;
+      font-size:13px;
+      font-weight:700;
+      box-shadow:0 8px 22px rgba(18,44,36,.24);
+      cursor:pointer;
+      z-index:30;
+    }
+    .printbtn:hover{background:var(--green-dark)}
+
+    @media(max-width:820px){
+      .hero{padding:24px 20px;min-height:340px;border-radius:20px}
+      .hero-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .weather-hero,.grid2,.grid3,.check-grid{grid-template-columns:1fr}
+      .dayhead{grid-template-columns:auto 1fr}
+      .daystat{grid-column:1 / -1;text-align:left}
+      .wrap{padding:14px 12px 64px}
+      .printbtn{display:none}
+    }
+    @media print{
+      body{background:#fff}
+      .wrap{max-width:none;padding:0}
+      nav,.printbtn,.reset-btn{display:none}
+      .hero,.card,.day-card,.check-card,.tablewrap{box-shadow:none}
+      section{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">WEEKEND CAMPING · 2026.12.05 周六</div>
+      <h1>1205 周六 · 径山榉树林露营</h1>
+      <p class="lead">杭州余杭径山镇森系车边露营计划｜大片高大榉树林荫，紧邻双溪绿道与苕溪；免费扎营、车可直达林间、支持卡式炉与烧烤，趁着 12 月罕见晴暖周末去山野吸氧放空。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://www.amap.com/ssr/place/B0M6P7MMJI" target="_blank" rel="noopener">🧭 高德地图直达 · 径山榉树林 ↗</a>
+        <a class="btn btn-ghost" href="#checklist">✓ 查看行前装备清单</a>
+      </div>
+    </div>
+    <div class="hero-kpis" aria-label="核心概览">
+      <div class="kpi"><span>活动日期</span><b>12月5日 · 周六</b></div>
+      <div class="kpi"><span>杭州出发车程</span><b>约 45–60 分钟</b></div>
+      <div class="kpi"><span>预计天气</span><b>晴暖 16–27℃</b></div>
+      <div class="kpi"><span>场地 / 停车</span><b>露营免费 · 停车约¥20封顶</b></div>
+    </div>
+  </header>
+
+  <nav aria-label="页面导航">
+    <a href="#camp">01 营地档案</a>
+    <a href="#weather">02 天气与日落</a>
+    <a href="#route">03 路线与导航</a>
+    <a href="#schedule">04 一日时间轴</a>
+    <a href="#checklist">05 装备与食材清单</a>
+    <a href="#tips">06 周边与安全</a>
+  </nav>
+
+  <!-- 01 营地档案 -->
+  <section id="camp">
+    <h2 class="chapter"><span class="chapter-no">01</span><span>营地核心档案｜径山 · 榉树林</span></h2>
+    <p class="sub">以高德指定点位（POI：B0M6P7MMJI）为准，汇总停车、用火、卫生间与营位实操要点。</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>项目</th><th>核心信息</th><th>现场执行提示</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>导航点位</b></td>
+            <td><b>径山 · 榉树林</b>（杭州市余杭区径山镇）<br><a href="https://www.amap.com/ssr/place/B0M6P7MMJI" target="_blank" rel="noopener">打开高德定位（B0M6P7MMJI）↗</a></td>
+            <td>主导航直接点高德链接；如遇入口分岔，可辅助搜索「榉树林地面停车场」或临近「爆炸狗咖啡」。</td>
+          </tr>
+          <tr>
+            <td><b>露营模式</b></td>
+            <td><span class="tag tag-green">车边露营友好</span> 普通轿车 / SUV 均可直接开进林区停车场</td>
+            <td>免去长距离拖车搬运，装备随车拿取；建议停好车后先步行转一圈挑平整、视野好的树荫位。</td>
+          </tr>
+          <tr>
+            <td><b>费用参考</b></td>
+            <td><span class="tag tag-green">露营免费</span> 停车参考 <span class="money">约 ¥4/小时，¥20/天封顶</span></td>
+            <td>过夜停车一般同按每日封顶计费，具体标准以当日现场停车道闸或公示牌为准。</td>
+          </tr>
+          <tr>
+            <td><b>用火政策</b></td>
+            <td><span class="tag tag-amber">允许卡式炉 / 烧烤架 / 焚火台</span></td>
+            <td>林间地面落叶较多，炉具务必放置于平稳桌面或铺防火布，远离树根与枯叶堆，备好灭火用水。</td>
+          </tr>
+          <tr>
+            <td><b>卫生间与垃圾</b></td>
+            <td>林区边缘配有 <b>公共卫生间</b> 及 <b>集中垃圾投放点</b></td>
+            <td>林区面积较大，扎营前先确认卫生间方位以免走太远；全程践行 100% 无痕露营。</td>
+          </tr>
+          <tr>
+            <td><b>过夜支持</b></td>
+            <td><span class="tag tag-blue">可当日往返 / 也支持过夜车宿</span></td>
+            <td>如计划过夜，山林夜间水汽较重、温差大，需备防潮垫、保暖睡袋与锁车安全意识。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="notice">
+      <b>周六早到抢位建议：</b>榉树林因「免费 + 车边露营 + 森系出片」在周末人气很高，建议周六 <b>08:30—09:30</b> 到达，既能避开进山乡村小道拥堵，又能挑到离厕所适中、树荫舒展的好营位。
+    </div>
+  </section>
+
+  <!-- 02 天气与日照 -->
+  <section id="weather">
+    <h2 class="chapter"><span class="chapter-no">02</span><span>天气、日照与穿衣建议</span></h2>
+    <p class="sub">2026年12月上旬杭州迎来罕见暖阳天气，但初冬日落极早，合理卡点才能玩得尽兴。</p>
+    <div class="weather-hero">
+      <div class="w-card w-main">
+        <span class="tag tag-green">☀️ 2026.12.05 周六 · 余杭径山</span>
+        <div class="w-temp">16℃ ～ 27℃</div>
+        <div class="w-meta"><b>多云转晴</b> · 西南风 &lt; 3 级（微风舒适）</div>
+        <p style="margin-top:10px;font-size:13px;color:#3d574f">径山林区比杭州市区低约 <b>2–3℃</b>，正午树荫下非常舒服；下午 4 点太阳落山后体感迅速转凉。出发前请再核对一次实时天气预报。</p>
+      </div>
+      <div class="w-card">
+        <span class="tag tag-purple">🌅 日出与日落时间</span>
+        <h3 style="margin-top:10px">日落约 16:58</h3>
+        <p><b>日出：</b>约 06:41｜<b>黄金拍照光：</b>14:40—16:20</p>
+        <p>高大榉树林会比平原提前约 20–30 分钟变暗，建议 <b>16:00 开始有序收营</b>，或在 16:30 前点亮营地氛围灯。</p>
+      </div>
+      <div class="w-card">
+        <span class="tag tag-blue">🧥 穿衣与防护</span>
+        <h3 style="margin-top:10px">洋葱式叠穿</h3>
+        <p><b>白天：</b>长袖 T 恤 / 轻薄卫衣 + 防晒帽 / 墨镜</p>
+        <p><b>早晚：</b>冲锋衣 / 抓绒 / 轻薄羽绒外套；鞋子选防滑耐脏运动鞋或徒步鞋，林地暖天近水仍建议带驱蚊水。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 交通与路线 -->
+  <section id="route">
+    <h2 class="chapter"><span class="chapter-no">03</span><span>自驾路线与高德导航</span></h2>
+    <p class="sub">杭州市区出发约 45–60 分钟可达，优先走杭长高速（S14）最省时。</p>
+
+    <div class="map-wrap">
+      <svg class="map-svg" viewBox="0 0 980 350" role="img" aria-label="杭州至径山榉树林及周边露营路线示意图">
+        <defs>
+          <marker id="arrowGreen" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" refX="9" refY="6" orient="auto">
+            <path d="M1 1L11 6L1 11L3.5 6Z" fill="#17745b"/>
+          </marker>
+          <marker id="arrowBlue" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" refX="9" refY="6" orient="auto">
+            <path d="M1 1L11 6L1 11L3.5 6Z" fill="#256a8f"/>
+          </marker>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f9fcf9"/>
+            <stop offset="100%" stop-color="#f2f7f3"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="980" height="350" rx="14" fill="url(#bgGrad)"/>
+
+        <!-- Title -->
+        <text x="26" y="34" font-size="18" font-weight="800" fill="#162c28">杭州 → 径山榉树林 自驾与周边联动示意</text>
+        <text x="26" y="55" font-size="12" fill="#5f6f6a">示意按大致东西方位排布，实际行驶请以高德实时导航为准</text>
+
+        <!-- Decorative stream (Tiaoxi) -->
+        <path d="M510 315 C560 275, 620 265, 675 225 C730 185, 795 190, 865 140" fill="none" stroke="#b9dfee" stroke-width="14" stroke-linecap="round" opacity=".65"/>
+        <text x="690" y="246" font-size="12" font-weight="700" fill="#2b7594">苕溪 / 双溪绿道</text>
+
+        <!-- Main Route A (Expressway) -->
+        <path d="M110 175 C215 120, 325 112, 430 130 C505 142, 555 162, 608 175" fill="none" stroke="#17745b" stroke-width="6" stroke-linecap="round" marker-end="url(#arrowGreen)"/>
+        <rect x="230" y="90" width="214" height="32" rx="16" fill="#e2f1ea" stroke="#99ccb6"/>
+        <text x="337" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="#0f5643">路线A（推荐）：杭长高速 S14 · 径山出口</text>
+
+        <!-- Route B (Scenic) -->
+        <path d="M110 192 C215 245, 345 258, 465 232 C525 218, 568 202, 610 186" fill="none" stroke="#256a8f" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrowBlue)"/>
+        <rect x="236" y="250" width="218" height="30" rx="15" fill="#e5f2f9" stroke="#a6cde0"/>
+        <text x="345" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5878">路线B（省道景观）：104国道 → 瓶窑</text>
+
+        <!-- Start Node: Hangzhou -->
+        <circle cx="96" cy="182" r="14" fill="#162c28" stroke="#fff" stroke-width="4"/>
+        <text x="96" y="218" text-anchor="middle" font-size="15" font-weight="800" fill="#162c28">杭州市区</text>
+        <text x="96" y="236" text-anchor="middle" font-size="11" fill="#5f6f6a">约 45–60 min</text>
+
+        <!-- Destination Node: Jingshan Beech Forest -->
+        <circle cx="634" cy="180" r="20" fill="#17745b" stroke="#fff" stroke-width="4"/>
+        <circle cx="634" cy="180" r="29" fill="none" stroke="#17745b" stroke-width="2" stroke-dasharray="4 4" opacity=".6"/>
+        <text x="634" y="138" text-anchor="middle" font-size="17" font-weight="900" fill="#0f5643">★ 径山 · 榉树林</text>
+        <text x="634" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="#17745b">目标露营地（车边露营）</text>
+
+        <!-- Side trips from Camp -->
+        <path d="M664 166 L768 106" fill="none" stroke="#c96a1b" stroke-width="3" stroke-dasharray="5 5"/>
+        <path d="M664 182 L768 182" fill="none" stroke="#256a8f" stroke-width="3" stroke-dasharray="5 5"/>
+        <path d="M658 198 L768 268" fill="none" stroke="#6c4b8c" stroke-width="3" stroke-dasharray="5 5"/>
+
+        <rect x="774" y="80" width="180" height="48" rx="12" fill="#fff3e4" stroke="#ecc094"/>
+        <text x="790" y="102" font-size="13" font-weight="800" fill="#8c430d">🍲 径山村农家乐 / 茶咖</text>
+        <text x="790" y="119" font-size="11" fill="#8c430d">车程约 10–15 分钟 · 晚餐首选</text>
+
+        <rect x="774" y="158" width="180" height="48" rx="12" fill="#e5f2f9" stroke="#a6cde0"/>
+        <text x="790" y="180" font-size="13" font-weight="800" fill="#1f5878">🚲 双溪绿道 / 爆炸狗咖啡</text>
+        <text x="790" y="197" font-size="11" fill="#1f5878">紧邻营地 · 散步骑行喝咖啡</text>
+
+        <rect x="774" y="242" width="180" height="48" rx="12" fill="#f1eaf8" stroke="#cab4de"/>
+        <text x="790" y="264" font-size="13" font-weight="800" fill="#583a75">🏯 径山万寿禅寺 / 古道</text>
+        <text x="790" y="281" font-size="11" fill="#583a75">可选延伸 · 适合次日或早间</text>
+      </svg>
+    </div>
+
+    <div class="route-card">
+      <div class="route-head">
+        <h3>🧭 一键高德导航入口</h3>
+        <div class="route-links">
+          <a class="route-link" href="https://www.amap.com/ssr/place/B0M6P7MMJI" target="_blank" rel="noopener">径山榉树林（主点位）↗</a>
+          <a class="route-link alt" href="https://www.amap.com/search?query=榉树林地面停车场" target="_blank" rel="noopener">搜停车场入口 ↗</a>
+          <a class="route-link alt" href="https://www.amap.com/search?query=径山村农家乐" target="_blank" rel="noopener">搜径山村农家乐 ↗</a>
+        </div>
+      </div>
+      <p style="margin:10px 0 0;font-size:14px"><b>推荐走法：</b>杭州市区 → 留石高架 / 紫金港路 → <b>杭长高速（S14）</b> → <b>径山出口</b>下高速 → 沿乡道直达径山榉树林地面停车场（全程约 45–60 分钟）。进林最后一段乡道偏窄，周末会车请放慢车速。</p>
+    </div>
+  </section>
+
+  <!-- 04 一日时间轴 -->
+  <section id="schedule">
+    <h2 class="chapter"><span class="chapter-no">04</span><span>1205 周六 · 轻松露营时间轴</span></h2>
+    <p class="sub">按「08:30 早到抢位 → 午间慢烤 → 午后绿道拍照 → 16:58 日落前收营」节奏排布，松弛不赶路。</p>
+
+    <article class="day-card">
+      <div class="dayhead">
+        <div class="date-badge"><b>05</b><span>12月 · 周六</span></div>
+        <div class="daytitle">
+          <h3>杭州 ⇄ 径山榉树林 · 暖冬森系露营日</h3>
+          <p>默认当日轻松往返；文末附过夜/车宿切换方案。</p>
+        </div>
+        <div class="daystat"><b>往返约 100–120 km</b>单程约 50 分钟</div>
+      </div>
+
+      <div class="timeline">
+        <div class="event">
+          <span class="time">08:00—08:30</span><span class="tag tag-green">🚗 市区出发 &amp; 顺路补给</span>
+          <p>前一晚完成食材腌制、冰袋冷冻与装备装车；出发前确认油量/电量，顺路可在市区买冰块或热拿铁。</p>
+        </div>
+        <div class="event">
+          <span class="time">09:15—09:45</span><span class="tag tag-green">🏕️ 抵达榉树林 · 选位搭营</span>
+          <p>进入林区地面停车场后先看公厕方位，优先挑选平整少碎石、半阴半阳的榉树下空地；车边卸货搭好天幕、蛋卷桌与折叠椅。</p>
+        </div>
+        <div class="event meal">
+          <span class="time">10:00—11:30</span><span class="tag tag-amber">☕ 早茶 / 手冲咖啡 &amp; 放空</span>
+          <p>烧水手冲咖啡或围炉煮茶，配点水果、小点心，听林间风声和轻音乐，趁人还不算多的时候先拍一波森系营地空镜。</p>
+        </div>
+        <div class="event meal">
+          <span class="time">11:30—14:00</span><span class="tag tag-amber">🥩 午餐重头戏｜卡式炉烤肉 / 小火锅</span>
+          <p>开启卡式炉烤肉、寿喜锅或简易围炉烤红薯/年糕/橘子；炉具下垫好隔热防火垫，保持桌面通风与远离干树叶。</p>
+        </div>
+        <div class="event play">
+          <span class="time">14:00—15:45</span><span class="tag tag-blue">🚲 午后漫游｜双溪绿道 &amp; 黄金光线拍照</span>
+          <p>饭后到紧邻的双溪绿道和苕溪畔散步、骑行，或去附近打卡咖啡；15:00 前后阳光斜穿高大榉树林，是最柔和出片的拍照窗口。</p>
+        </div>
+        <div class="event sunset">
+          <span class="time">15:50—16:50</span><span class="tag tag-purple">🌅 日落前熄火 &amp; 无痕收营（日落 16:58）</span>
+          <p>16:00 前熄灭火源让炉具彻底冷却；清点地钉与小件装备，所有垃圾打包投入指定投放点或随车带走，天黑前装车出发。</p>
+        </div>
+        <div class="event meal">
+          <span class="time">17:15—19:00</span><span class="tag tag-amber">🍲 可选收尾｜径山村农家乐晚餐 / 返程</span>
+          <p>不想回家做饭可驱车 10–15 分钟到径山村吃地道 <b>径山茶香鸡、笋干老鸭煲</b>，饭后错峰回杭；如直接返程，约 18:00 前即可到家。</p>
+        </div>
+      </div>
+
+      <div class="notice blue">
+        <b>若切换为「过夜 / 车宿方案」：</b>请在 <b>16:30 前</b>完成帐篷内胆/防潮垫/厚睡袋铺设并点亮营地灯，提前加穿防风保暖外套；夜间林区属开放停车场，务必锁好车门、妥善收起贵重物品，次日清晨还能顺路逛径山古道或径山寺。
+      </div>
+    </article>
+  </section>
+
+  <!-- 05 装备与食材清单 -->
+  <section id="checklist">
+    <h2 class="chapter"><span class="chapter-no">05</span><span>行前清单与费用参考</span></h2>
+    <p class="sub">支持手机/电脑直接勾选并自动保存在本机浏览器，出发前核对一遍不落东西。</p>
+
+    <div class="check-toolbar">
+      <div class="progress-wrap">
+        <span class="progress-text" id="progressText">已完成 0 / 0 项</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <button type="button" class="reset-btn" id="resetChecklist">清空勾选</button>
+    </div>
+
+    <div class="check-grid" id="checklistContainer">
+      <div class="check-card">
+        <h3><span>🏕️ 核心营地装备</span><span class="tag tag-green">基础</span></h3>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" data-key="g1"><span>天幕 / 速开帐篷（含撑杆、地钉、风绳、锤子）</span></label>
+          <label class="check-item"><input type="checkbox" data-key="g2"><span>蛋卷桌 + 折叠椅 / 克米特椅</span></label>
+          <label class="check-item"><input type="checkbox" data-key="g3"><span>野餐垫 / 防潮垫（林地微潮必备）</span></label>
+          <label class="check-item"><input type="checkbox" data-key="g4"><span>营地灯 / 氛围灯串 + 充电宝 / 户外电源（17:00天黑必备）</span></label>
+          <label class="check-item"><input type="checkbox" data-key="g5"><span>蓝牙音箱 / 桌游 / 扑克 / 飞盘（轻娱乐）</span></label>
+        </div>
+      </div>
+
+      <div class="check-card">
+        <h3><span>🔥 炊具、用火与饮水</span><span class="tag tag-amber">做饭</span></h3>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" data-key="c1"><span>卡式炉 + 气罐（多备 1–2 罐）或烧烤架 + 木炭</span></label>
+          <label class="check-item"><input type="checkbox" data-key="c2"><span>烤盘 / 小火锅 + 夹子、剪刀、筷子、一次性餐盘杯</span></label>
+          <label class="check-item"><input type="checkbox" data-key="c3"><span>防火隔热垫 + 打火机 / 点火枪</span></label>
+          <label class="check-item"><input type="checkbox" data-key="c4"><span>大桶饮用水（至少 1–2 桶，兼顾烧水、洗手与灭火备用）</span></label>
+          <label class="check-item"><input type="checkbox" data-key="c5"><span>手冲壶 / 围炉茶壶 + 保温杯</span></label>
+        </div>
+      </div>
+
+      <div class="check-card">
+        <h3><span>🥩 食材与饮品</span><span class="tag tag-amber">美食</span></h3>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" data-key="f1"><span>烤肉 / 涮锅主食材（牛肉、五花肉、丸子、菌菇蔬菜，提前切配）</span></label>
+          <label class="check-item"><input type="checkbox" data-key="f2"><span>烧烤调料（油刷、辣椒面、孜然、烤肉酱 / 寿喜锅底料）</span></label>
+          <label class="check-item"><input type="checkbox" data-key="f3"><span>主食与水果零食（吐司/泡面/饭团、橘子、红薯、年糕、坚果）</span></label>
+          <label class="check-item"><input type="checkbox" data-key="f4"><span>咖啡豆/挂耳、茶叶、气泡水、无醇饮品（开车不喝酒）</span></label>
+          <label class="check-item"><input type="checkbox" data-key="f5"><span>保温箱 / 冰袋（保持肉类食材新鲜）</span></label>
+        </div>
+      </div>
+
+      <div class="check-card">
+        <h3><span>🧥 个人防护与无痕环保</span><span class="tag tag-blue">必备</span></h3>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" data-key="p1"><span>防风外套 / 轻薄羽绒 + 毛毯（16:30 后山区迅速降温）</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p2"><span>抽纸、厨房纸、湿巾、湿厕纸（公厕自备纸巾更安心）</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p3"><span>驱蚊液、防晒霜、墨镜、创可贴 / 晕车药</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p4"><span>大号加厚垃圾袋（至少 3 个：干垃圾、湿厨余、熄灭炭渣）</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p5"><span>车载灭火器（或满水桶）+ 驾驶证 + 手机车载充电线</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="tablewrap" style="margin-top:16px">
+      <table>
+        <thead>
+          <tr><th>预算项</th><th>参考费用</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>营地场地费</b></td><td class="money">¥0（免费）</td><td>开放式榉树林自然营地，无入场门槛费</td></tr>
+          <tr><td><b>停车费</b></td><td class="money">约 ¥20 / 车</td><td>参考约 ¥4/小时、¥20/天封顶，以现场收费为准</td></tr>
+          <tr><td><b>高速过路费 + 油/电费</b></td><td>约 ¥40–¥80 / 车</td><td>杭州往返径山约 100–120km，视车型与高速路线而定</td></tr>
+          <tr><td><b>食材、炭火与饮品</b></td><td>约 ¥60–¥120 / 人</td><td>超市/菜场提前采购 AA，性价比远高于商业营地</td></tr>
+          <tr><td><b>可选：径山村晚餐 / 咖啡</b></td><td>约 ¥60–¥100 / 人</td><td>按需消费，农家乐土灶菜或乡村茶咖</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 06 周边联动与安全 -->
+  <section id="tips">
+    <h2 class="chapter"><span class="chapter-no">06</span><span>周边联动与林区安全底线</span></h2>
+    <p class="sub">顺路好去处 + 4 条林间露营红线，玩得开心且安心。</p>
+
+    <div class="grid3">
+      <div class="card">
+        <span class="tag tag-blue">🚲 紧邻营地</span>
+        <h3 style="margin-top:10px">双溪绿道 &amp; 苕溪畔</h3>
+        <p>营地边就是平整的双溪绿道，饭后散步、骑车或带娃看溪水都非常惬意，全程几乎无爬坡，老少咸宜。</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-amber">☕ 咖啡补给</span>
+        <h3 style="margin-top:10px">爆炸狗咖啡 / 径山茶咖</h3>
+        <p>不想自己带手冲器具，可直接去营地附近的网红咖啡点，或顺路到径山村喝一杯特色「径山抹茶拿铁」。</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-green">🍲 晚餐延伸</span>
+        <h3 style="margin-top:10px">径山村农家乐</h3>
+        <p>距营地车程约 10–15 分钟，推荐径山茶香鸡、笋干老鸭煲、时令山野蔬菜；如精力充裕也可顺游径山古道。</p>
+      </div>
+    </div>
+
+    <div class="notice red">
+      <b>林区防火与无痕露营 4 条底线：</b>
+      1）<b>绝不在干落叶上直接生火</b>，卡式炉/烤架底部务必隔热并备足灭火水；
+      2）<b>离开前二次复查火源</b>，确认炭灰彻底浇灭降温再装袋；
+      3）<b>100% 带走全部垃圾</b>（含烟头、纸巾、食物残渣），不向溪水倾倒油污；
+      4）<b>严守开车不喝酒</b>，进出林间窄路慢行礼让行人与骑行者。
+    </div>
+  </section>
+
+  <footer class="footer">
+    1205 周六 · 径山榉树林露营攻略 · 目标点位：<a href="https://www.amap.com/ssr/place/B0M6P7MMJI" target="_blank" rel="noopener">高德地图 B0M6P7MMJI</a> · 生成于 2026-12-04（天气与收费以出行当日实时信息为准）
+  </footer>
+</main>
+
+<button class="printbtn" type="button" onclick="window.print()">打印 / 存为 PDF</button>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'jingshan_camping_1205_v1';
+  const boxes = Array.from(document.querySelectorAll('#checklistContainer input[type="checkbox"]'));
+  const fill = document.getElementById('progressFill');
+  const text = document.getElementById('progressText');
+  const resetBtn = document.getElementById('resetChecklist');
+
+  function loadState(){
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+    catch(e){ return {}; }
+  }
+  function saveState(state){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch(e){}
+  }
+  function render(){
+    let done = 0;
+    boxes.forEach(box => {
+      const label = box.closest('.check-item');
+      if (box.checked) {
+        done++;
+        label && label.classList.add('done');
+      } else {
+        label && label.classList.remove('done');
+      }
+    });
+    const total = boxes.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    fill.style.width = pct + '%';
+    text.textContent = `已完成 ${done} / ${total} 项（${pct}%）`;
+  }
+
+  const saved = loadState();
+  boxes.forEach(box => {
+    const k = box.dataset.key;
+    if (k && saved[k]) box.checked = true;
+    box.addEventListener('change', () => {
+      const cur = loadState();
+      cur[k] = box.checked;
+      saveState(cur);
+      render();
+    });
+  });
+
+  resetBtn.addEventListener('click', () => {
+    boxes.forEach(b => b.checked = false);
+    saveState({});
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
