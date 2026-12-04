@@ -509,11 +509,11 @@
       color:var(--green-dark);
     }
 
-    /* Nearby Attraction Photo Cards */
+    /* Nearby Attraction Photo Cards (<= 1km walkable, 3-up grid) */
     .spot-grid{
       display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:18px;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px;
     }
     .spot-card{
       background:var(--card);
@@ -653,7 +653,7 @@
     <a href="#camp">02 营地档案</a>
     <a href="#route">03 自驾路线与高德导航</a>
     <a href="#schedule">04 周六时间轴</a>
-    <a href="#tips">05 周边联动游玩点</a>
+    <a href="#tips">05 周边 1km 步行游玩</a>
   </nav>
 
   <!-- 01 人员与携带分工 -->
@@ -852,8 +852,8 @@
           <p>炭火稳定后小叔开烤 <b>烤串</b>，同步拆锡纸享热乎 <b>叫花鸡</b>；另一侧杜功元支起 <b>烤炉 + 烤盘</b> 现煎 <b>牛排</b>，一次性筷子、碗、杯子配饮料水果管够！</p>
         </div>
         <div class="event play">
-          <span class="time">14:00—15:45</span><span class="tag tag-blue">🌿 午后自由活动｜溪岛飞鹭 / 绿道栈道 / 湖边钓鱼</span>
-          <p>饭后可在帐篷草地垫上小憩，或步行几分钟去东侧 <b>溪岛飞鹭</b> 湖边看水钓鱼、沿 <b>径山双溪绿道栈道</b> 散步消食拍照；想走远点也能开车 10–15 分钟逛长乐林场或径山村。</p>
+          <span class="time">14:00—15:45</span><span class="tag tag-blue">🌿 午后步行闲逛｜1km 内水岸与绿道</span>
+          <p>吃饱喝足不用再挪车，就在营地 1km 步行圈内松弛消食：去正东侧 <b>溪岛飞鹭</b> 看湖观鸟、沿 <b>径山双溪绿道栈道</b> 散步拍照，或直接在林边水岸钓鱼、挂吊床晒太阳。</p>
         </div>
         <div class="event sunset">
           <span class="time">15:45—16:50</span><span class="tag tag-purple">🌅 熄火降温 &amp; 无痕收营</span>
@@ -863,88 +863,68 @@
     </article>
   </section>
 
-  <!-- 05 周边联动游玩点（带真实平台配图） -->
+  <!-- 05 周边 1km 内步行可达游玩点（带真实平台配图） -->
   <section id="tips">
-    <h2 class="chapter"><span class="chapter-no">05</span><span>周边联动游玩点（真实实拍推荐）</span></h2>
-    <p class="sub">露营吃饱喝足后，步行或 10–20 分钟车程内有 4 个高颜值联动去处，按兴致随手打卡。</p>
+    <h2 class="chapter"><span class="chapter-no">05</span><span>周边 1km 步行游玩点（真实实拍）</span></h2>
+    <p class="sub">只保留营地 <b>1km 内抬脚即达</b> 的纯步行玩法（超 1km 需开车的景点已全部剔除），吃完烤肉不用挪车就能轻松逛。</p>
 
     <div class="spot-grid">
-      <!-- 1. 双溪绿道 & 鱼鳞坝 & 溪岛飞鹭 -->
+      <!-- 1. 径山双溪绿道栈道 -->
       <article class="spot-card">
         <div class="spot-media">
-          <img src="assets/1205-spot-shuangxi.jpg" alt="杭州余杭径山双溪绿道与双溪鱼鳞坝真实实拍图">
-          <span class="spot-dist">就在营地旁 · 步行 / 5分钟车程</span>
-          <span class="spot-source">配图来源：城市漫游集（小红书实拍整理）</span>
+          <img src="assets/1205-walk-boardwalk.jpg" alt="径山双溪绿道林荫亲水栈道真实实拍图">
+          <span class="spot-dist">步行约 200–500m · 3–6分钟</span>
+          <span class="spot-source">配图来源：汽车之家车友实拍</span>
         </div>
         <div class="spot-body">
           <div class="spot-top">
-            <h3>1. 双溪绿道 · 溪岛飞鹭 &amp; 鱼鳞坝</h3>
-            <span class="tag tag-blue">亲水 / 散步 / 钓鱼</span>
+            <h3>1. 径山双溪绿道 &amp; 栈道</h3>
+            <span class="tag tag-green">零坡度散步 / 拍照</span>
           </div>
-          <p>营地正东边就是 <b>溪岛飞鹭</b> 湖岸，东南角连着 <b>径山双溪绿道栈道</b>，顺着溪水往周边开几分钟还有超火的双溪鱼鳞坝。</p>
+          <p>直接紧贴榉树林北侧、西侧与东南角（地图右下角「径山双溪绿道栈道」），出树林就是红褐色林荫亲水步道。</p>
           <ul class="spot-points">
-            <li><b>零门槛遛弯：</b>绿道与栈道完全平整无爬坡，吃完烤肉散步消食、带娃看水看白鹭极舒服。</li>
-            <li><b>湖边野趣：</b>高德实测评价推荐湖边钓鱼、林间搭吊床，喜欢垂钓可顺手带根鱼竿。</li>
+            <li><b>老少皆宜：</b>全程平整护栏栈道，吃完烧烤溜达消食、推娃散步零压力。</li>
+            <li><b>出片机位：</b>树冠拱廊＋水岸护栏延伸感极强，下午逆光拍人像非常自然。</li>
           </ul>
         </div>
       </article>
 
-      <!-- 2. 长乐林场 -->
+      <!-- 2. 溪岛飞鹭 & 滨水景观桥 -->
       <article class="spot-card">
         <div class="spot-media">
-          <img src="assets/1205-spot-changle.jpg" alt="杭州余杭径山长乐林场秋冬彩林湖畔真实实拍图">
-          <span class="spot-dist">车程约 12–15 分钟</span>
-          <span class="spot-source">配图来源：城市漫游集（小红书实拍整理）</span>
+          <img src="assets/1205-walk-lakeside.jpg" alt="径山双溪溪岛飞鹭滨水景观桥与水岸真实实拍图">
+          <span class="spot-dist">步行约 150–300m · 2–4分钟</span>
+          <span class="spot-source">配图来源：汽车之家车友实拍</span>
         </div>
         <div class="spot-body">
           <div class="spot-top">
-            <h3>2. 长乐林场（秋冬红枫水杉彩林）</h3>
-            <span class="tag tag-amber">12月当季出片王</span>
+            <h3>2. 溪岛飞鹭 · 滨水景观带</h3>
+            <span class="tag tag-blue">湖湾观景 / 吹风观鸟</span>
           </div>
-          <p>同属余杭径山镇的宝藏国有林场，12 月初正是樟树、红枫、水杉层林尽染的颜值巅峰期，被小红书称为杭州“小瑞士 / 甘岭水库彩林”。</p>
+          <p>就在地图榉树林正东侧湖湾半岛，三面环水视野开阔，沿水岸步道和景观桥走一圈十分惬意。</p>
           <ul class="spot-points">
-            <li><b>核心看点：</b>甘岭水库湖岸大草坪 + 红黄交错的林荫徒步道，随手拍都是油画感大片。</li>
-            <li><b>游玩建议：</b>免费开放，适合下午 14:30—16:00 顺路开车进来绕湖散步拍全家福。</li>
+            <li><b>生态野趣：</b>水面平静、芦苇丛生，运气好能看到白鹭在水面起落滑翔。</li>
+            <li><b>轻松打卡：</b>站在滨水栏杆边或景观桥上，可直接远眺对岸群山与水面倒影。</li>
           </ul>
         </div>
       </article>
 
-      <!-- 3. 径山村 & 梦山径茶文化公园 -->
+      <!-- 3. 榉树林水岸垂钓 & 林间吊床区 -->
       <article class="spot-card">
         <div class="spot-media">
-          <img src="assets/1205-spot-jingshancun.jpg" alt="径山村梦山径茶文化公园真实实拍图">
-          <span class="spot-dist">车程约 10–15 分钟</span>
-          <span class="spot-source">配图来源：城市漫游集（小红书实拍整理）</span>
+          <img src="assets/1205-walk-fishing.jpg" alt="径山榉树林旁北苕溪水岸浅滩真实实拍图">
+          <span class="spot-dist">步行约 100–250m · 2–3分钟</span>
+          <span class="spot-source">配图来源：汽车之家车友实拍</span>
         </div>
         <div class="spot-body">
           <div class="spot-top">
-            <h3>3. 径山村 &amp; 梦山径茶文化公园</h3>
-            <span class="tag tag-green">茶咖 / 农家乐晚餐</span>
+            <h3>3. 榉树林水岸垂钓 &amp; 吊床区</h3>
+            <span class="tag tag-amber">湖边钓鱼 / 林间发呆</span>
           </div>
-          <p>全国美丽休闲乡村，满眼白墙黛瓦与连片高山茶园，把宋式禅茶美学和地道余杭山野农家菜融为一体。</p>
+          <p>高德评价实测重点玩法：“车停树林里，可以露营、烧烤，也可以去湖边钓鱼，还可以搭个吊床。”</p>
           <ul class="spot-points">
-            <li><b>下午茶打卡：</b>逛「梦山径」茶园古建门楼，喝一杯特色 <b>径山抹茶拿铁</b> 或体验宋式点茶。</li>
-            <li><b>晚餐强推：</b>收营后不想回家做饭，村里农家乐一条街吃 <b>径山茶香鸡、笋干老鸭煲、油焖笋</b>。</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- 4. 径山万寿禅寺 & 径山古道 -->
-      <article class="spot-card">
-        <div class="spot-media">
-          <img src="assets/1205-spot-jingshansi.jpg" alt="径山兴圣万寿禅寺御碑亭真实实拍图">
-          <span class="spot-dist">车程约 15–20 分钟</span>
-          <span class="spot-source">配图来源：游侠客实拍游记</span>
-        </div>
-        <div class="spot-body">
-          <div class="spot-top">
-            <h3>4. 径山万寿禅寺 &amp; 径山古道</h3>
-            <span class="tag tag-purple">宋韵古刹 / 竹海古道</span>
-          </div>
-          <p>“江南五大禅院之首”、日本茶道与径山茶宴发源地，宋代原木飞檐建筑配万亩毛竹林海，被赞为“杭州小京都”。</p>
-          <ul class="spot-points">
-            <li><b>上山方式：</b>导航「大径山游客集散中心」换免费接驳中巴上山（约 25 分钟），或从桐桥沿竹海青石板 <b>径山古道</b> 轻徒步 40 分钟。</li>
-            <li><b>实用提醒：</b>香花券约 ¥30（杭州寺庙年卡通用），注意末班下山接驳车约 <b>16:30—17:00</b>，建议留出 2 小时以上再上山。</li>
+            <li><b>休闲垂钓：</b>从营地穿出树林即达缓坡水岸，爱钓鱼可顺手带根手竿解闷。</li>
+            <li><b>亲子提醒：</b>可在岸边看水打水漂、树干间挂吊床小憩；冬日水凉，注意岸边石块防滑切勿下深水。</li>
           </ul>
         </div>
       </article>
