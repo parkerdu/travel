@@ -143,23 +143,32 @@
     nav{
       display:flex;
       gap:8px;
-      flex-wrap:wrap;
-      padding:16px 0 6px;
+      flex-wrap:nowrap;
+      overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+      padding:12px 0 10px;
       position:sticky;
       top:0;
       z-index:20;
-      background:linear-gradient(var(--paper) 80%,transparent);
+      background:rgba(245,245,242,.94);
+      backdrop-filter:blur(8px);
+      -webkit-backdrop-filter:blur(8px);
+      border-bottom:1px solid rgba(223,227,222,.7);
     }
+    nav::-webkit-scrollbar{display:none}
     nav a{
       text-decoration:none;
       color:var(--ink);
       font-size:13px;
       font-weight:600;
-      padding:7px 14px;
+      padding:6px 13px;
       background:var(--card);
       border:1px solid var(--line);
       border-radius:999px;
       box-shadow:0 2px 6px rgba(0,0,0,.03);
+      white-space:nowrap;
+      flex-shrink:0;
       transition:border-color .15s,color .15s,background .15s;
     }
     nav a:hover{
@@ -664,11 +673,11 @@
   </header>
 
   <nav aria-label="页面导航">
-    <a href="#checklist">01 人员与携带分工</a>
+    <a href="#checklist">01 分工清单</a>
     <a href="#camp">02 营地档案</a>
-    <a href="#route">03 自驾路线与高德导航</a>
+    <a href="#route">03 路线导航</a>
     <a href="#schedule">04 周六时间轴</a>
-    <a href="#tips">05 周边 1km 步行游玩</a>
+    <a href="#tips">05 周边 1km</a>
   </nav>
 
   <!-- 01 人员与携带分工 -->
@@ -971,7 +980,8 @@
   const READ_URL = 'https://textdb.online/' + SYNC_KEY;
   const WRITE_URL = 'https://api.textdb.online/update/';
   const STORAGE_KEY = 'jingshan_camping_1205_cloud_v1';
-  const POLL_MS = 5000;
+  const POLL_MS = 2000;
+  const FRESH_READ_MS = 4500;
 
   const boxes = Array.from(document.querySelectorAll('#checklistContainer input[type="checkbox"]'));
   const fill = document.getElementById('progressFill');
@@ -985,6 +995,7 @@
   let pendingClear = false;
   let syncing = false;
   let queuedFlush = false;
+  let lastPullAt = 0;
 
   function normalize(raw){
     const out = { v: 1, clearedAt: 0, items: {} };
@@ -1074,6 +1085,7 @@
     });
     const resp = await fetch(WRITE_URL, {
       method: 'POST',
+      keepalive: true,
       headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
       body: body.toString()
     });
@@ -1091,6 +1103,7 @@
     if (!silent) setStatus('syncing', '🔄 正在拉取最新勾选...');
     try {
       const remote = await fetchRemote();
+      lastPullAt = Date.now();
       state = remote;
       saveLocal(state);
       render();
@@ -1121,25 +1134,27 @@
     pendingClear = false;
     pendingOps = Object.create(null);
     syncing = true;
-    setStatus('syncing', '🔄 正在同步给大家...');
+    setStatus('syncing', '🔄 同步中...');
 
     try {
-      const remote = await fetchRemote();
-      const merged = normalize(remote);
+      const base = (Date.now() - lastPullAt < FRESH_READ_MS)
+        ? normalize(state)
+        : normalize(await fetchRemote());
       const now = Date.now();
 
       if (batchClear) {
-        merged.clearedAt = Math.max(now, (merged.clearedAt || 0) + 1);
-        merged.items = {};
+        base.clearedAt = Math.max(now, (base.clearedAt || 0) + 1);
+        base.items = {};
       }
       Object.keys(batchOps).forEach(k => {
-        const prevT = merged.items[k] ? (merged.items[k].t || 0) : 0;
-        const nextT = Math.max(now, prevT + 1, (merged.clearedAt || 0) + 1);
-        merged.items[k] = { c: !!batchOps[k], t: nextT };
+        const prevT = base.items[k] ? (base.items[k].t || 0) : 0;
+        const nextT = Math.max(now, prevT + 1, (base.clearedAt || 0) + 1);
+        base.items[k] = { c: !!batchOps[k], t: nextT };
       });
 
-      await pushRemote(merged);
-      state = merged;
+      await pushRemote(base);
+      lastPullAt = Date.now();
+      state = base;
       saveLocal(state);
       render();
       setStatus('ok', `☁️ 多人已同步 · ${formatNow()}`);
